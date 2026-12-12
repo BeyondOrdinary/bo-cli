@@ -33,9 +33,7 @@ public sealed class BogDbGraphStore : IBoGraphStore, IDisposable
             if (_connection.HasTable(node.Label))
                 continue;
 
-            _connection.BeginWriteTransaction();
             _connection.EnsureNodeTable(node.Label, stringProp);
-            _connection.CommitSchemaOnly();
         }
 
         foreach (var edge in schema.Edges)
@@ -43,9 +41,7 @@ public sealed class BogDbGraphStore : IBoGraphStore, IDisposable
             if (_connection.HasTable(edge.Label))
                 continue;
 
-            _connection.BeginWriteTransaction();
             _connection.EnsureRelTable(edge.Label, edge.FromLabel, edge.ToLabel, stringProp);
-            _connection.CommitSchemaOnly();
         }
 
         return ValueTask.CompletedTask;
